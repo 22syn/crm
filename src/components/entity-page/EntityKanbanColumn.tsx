@@ -1,13 +1,5 @@
 import { useDroppable } from "@dnd-kit/core";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { MoreHorizontal } from "lucide-react";
 import { ReactNode } from "react";
 import { useDirection } from "@radix-ui/react-direction";
 
@@ -20,7 +12,7 @@ export interface EntityKanbanColumnProps<T> {
   getItemId: (item: T) => string;
   renderCard: (item: T) => ReactNode;
   emptyLabel?: string;
-  /** Hadarya Dark v2: uppercase labels, ellipsis menu, dark drop zone */
+  /** Hadarya Dark v2: uppercase labels, dark drop zone */
   variant?: "default" | "stitch-dark";
 }
 
@@ -55,27 +47,6 @@ export function EntityKanbanColumn<T>({
         >
           {items.length}
         </Badge>
-        {isDark && (
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button
-                variant="ghost"
-                size="icon"
-                className="h-6 w-6 shrink-0 text-white/60 hover:text-white/90"
-              >
-                <MoreHorizontal className="h-4 w-4" />
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="bg-card border-border">
-              <DropdownMenuItem className="text-white/90 focus:bg-white/10">
-                {isRtl ? "כיווץ עמודה" : "Collapse column"}
-              </DropdownMenuItem>
-              <DropdownMenuItem className="text-white/90 focus:bg-white/10">
-                {isRtl ? "הוספת כרטיס" : "Add card"}
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
-        )}
       </div>
 
       <div
