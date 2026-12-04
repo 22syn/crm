@@ -119,6 +119,15 @@ Mutations must call `queryClient.invalidateQueries()` after success.
 
 - **`visual-redesign` worktree** — `.worktrees/visual-redesign/` — visual overhaul branch (designs in `.pen` files)
 
+## Per-client work (white-label)
+
+One codebase serves every client. Before any client-specific change, read `docs/clients/<client>.md` (template: `docs/clients/_TEMPLATE.md`).
+
+- Order of preference: branding in `company_settings` → feature flag in `company_settings.features` → client folder behind a flag.
+- Never put client-specific behaviour in shared components (`EntityPageShell`, `EntityKanban`, `EntityToolbar`, `components/ui/`).
+- Real clients get their own Supabase project (`scripts/setup-client`); the shared demo project is never for real data.
+- After a client-specific change, update that client's spec file in the same PR.
+
 ## Reference
 
 - [Architecture deep-dive](knowledge/architecture.md) — component patterns, ad_agency module, hooks
